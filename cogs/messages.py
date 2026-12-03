@@ -234,6 +234,11 @@ class MessageLoggerCog(commands.Cog):
             logger.error(f"MessageLogger.case_logs failed: {e}", exc_info=True)
     
     async def security_check(self, message: discord.Message):
+        author = message.author
+
+        if author.bot or author.system:
+            return
+
         content = message.content
 
         sc_pattern = r"Roblox\s+profile\s+link:\s*https?://(?:www\.)?roblox\.com/users/(\d+)"
@@ -410,6 +415,11 @@ class MessageLoggerCog(commands.Cog):
  
 
     async def induct_request(self, message: discord.Message):
+        author = message.author
+
+        if author.bot or author.system:
+            return
+
         content = message.content
         guild = message.guild
 
