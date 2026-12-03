@@ -234,11 +234,6 @@ class MessageLoggerCog(commands.Cog):
             logger.error(f"MessageLogger.case_logs failed: {e}", exc_info=True)
     
     async def security_check(self, message: discord.Message):
-        author = message.author
-
-        if author.bot or author.system:
-            return
-
         content = message.content
 
         sc_pattern = r"Roblox\s+profile\s+link:\s*https?://(?:www\.)?roblox\.com/users/(\d+)"
@@ -415,11 +410,6 @@ class MessageLoggerCog(commands.Cog):
  
 
     async def induct_request(self, message: discord.Message):
-        author = message.author
-
-        if author.bot or author.system:
-            return
-
         content = message.content
         guild = message.guild
 
@@ -473,9 +463,20 @@ class MessageLoggerCog(commands.Cog):
     # --- Event listener ---
     @commands.Cog.listener()
     async def on_message(self, message: discord.Message):
-        if message.author.bot:
+        author_ = message.author
+        if author_.bot or author_.system:
             return
 
+        target_channels = {
+            Config.CASE_LOGS_CHANNEL_ID,
+            Config.SC_CHANNEL_ID,
+            Config.DISCHARGE_REQUEST_CHANNEL_ID,
+            Config.LA_INDUCTION_CHANNEL_ID,
+        }
+        if message.channel.id not in target_channels:
+            return
+
+        logger.debug("Matched channel=%s msg=%s content_len=%s", message.channel.id, message.id, len(message.content))
         await self.bot.rate_limiter.wait_if_needed(bucket="message_log")
 
         if message.channel.id == Config.CASE_LOGS_CHANNEL_ID:

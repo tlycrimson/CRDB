@@ -24,17 +24,17 @@ if not TOKEN:
 
 # Set up logging
 logging.basicConfig(
-    level=logging.INFO,
+    level=logging.DEBUG,
     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
     handlers=[
         logging.StreamHandler(),
         logging.FileHandler('bot.log', encoding='utf-8')
     ]
 )
-# Silence Requests
-logging.getLogger("httpx").setLevel(logging.WARNING)
-logging.getLogger("supabase").setLevel(logging.WARNING)
-logging.getLogger("google_genai").setLevel(logging.WARNING)
+for noisy in ("hpack", "httpcore", "httpx", "discord.http", "supabase", "google_genai"):
+    logging.getLogger(noisy).setLevel(logging.WARNING)
+for noisy in ("discord.gateway", "discord.client", "discord.state"):
+    logging.getLogger(noisy).setLevel(logging.INFO)
 
 logger = logging.getLogger(__name__)
 
