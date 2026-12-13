@@ -33,7 +33,7 @@ logging.basicConfig(
 )
 for noisy in ("hpack", "httpcore", "httpx", "discord.http", "supabase", "google_genai"):
     logging.getLogger(noisy).setLevel(logging.WARNING)
-for noisy in ("discord.gateway", "discord.client", "discord.state"):
+for noisy in ("discord.gateway", "discord.client", "discord.state", "discord.webhook.async_"):
     logging.getLogger(noisy).setLevel(logging.INFO)
 
 logger = logging.getLogger(__name__)

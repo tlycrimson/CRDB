@@ -250,7 +250,7 @@ class AdminCog(commands.Cog):
                     embed.set_image(url=evidence.url)
 
             embed.set_footer(text=f"Discharged by {clean_nickname(dctx.author.display_name)}")
-
+            
             success_count = 0
             successful_members = []
             failed_members = []
@@ -270,7 +270,16 @@ class AdminCog(commands.Cog):
                     except discord.Forbidden:
                         try:
                             if channel := dctx.guild.get_channel(Config.PUBLIC_CHAT_CHANNEL_ID):
-                                await channel.send(f"{member.mention} I was unable to contact you through your DMs.", embed=embed)
+                                text = f"{member.mention} I was unable to contact you through your DMs."
+                                can_embed = channel.permissions_for(channel.guild.me).embed_links
+
+                                if can_embed:
+                                    await channel.send(text, embed=embed)
+                                else:
+                                    body = f"{embed.description if embed.description else ''}**Reason Provided:**\n```{reason}```"
+                                    await channel.send(f"{text}\n\n**__{embed.title}__**\n\n{body}\n\n-# {embed.footer.text}")
+     
+
                         except:
                             pass
                     
